@@ -5,10 +5,13 @@ extends RefCounted
 ## remove-ads) is added only after the retention gate passes.
 ## See docs/GAME_DESIGN.md.
 
-const COINS_PER_CLEARED_CELL: int = 10
-const COINS_PER_ORDER_CELL: int = 25
+const COINS_PER_CLEARED_CELL: int = 15
+const COINS_PER_ORDER_CELL: int = 40
+const HINT_COST: int = 20
+const STARTING_COINS: int = 20
+## The first Hint in a game is free — see main.gd use_hint().
 
-var coins: int = 0
+var coins: int = STARTING_COINS
 var ingredients: Dictionary = {}
 
 

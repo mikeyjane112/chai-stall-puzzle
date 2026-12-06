@@ -48,7 +48,31 @@ static func square_2x2(ingredient: int) -> TilePiece:
 	)
 
 
-static func random_piece(rng: RandomNumberGenerator) -> TilePiece:
+## Easy-start pieces: only 1x1, dominoes and 2x2 — NO L-shapes.
+## Singles are the most common (half the tray) so the first
+## minutes always have a piece that fits anywhere. L-shapes
+## only appear once the player has placed EASY_PLACEMENTS
+## pieces (see scripts/difficulty.gd).
+static func random_easy_piece(rng: RandomNumberGenerator) -> TilePiece:
+	var roll: int = rng.randi_range(1, 100)
+	var make: Callable = TilePiece.single
+	if roll <= 50:
+		make = TilePiece.single
+	elif roll <= 70:
+		make = TilePiece.domino_h
+	elif roll <= 85:
+		make = TilePiece.domino_v
+	else:
+		make = TilePiece.square_2x2
+	var ingredient: int = rng.randi_range(0, INGREDIENTS.size() - 1)
+	return make.call(ingredient)
+
+
+static func random_piece(
+	rng: RandomNumberGenerator, easy: bool = false
+) -> TilePiece:
+	if easy:
+		return random_easy_piece(rng)
 	var makers: Array[Callable] = [
 		TilePiece.single, TilePiece.domino_h, TilePiece.domino_v,
 		TilePiece.l_shape, TilePiece.square_2x2,

@@ -10,10 +10,12 @@ class Wallet {
     }
   }
 
-  static const coinsPerClearedCell = 10;
-  static const coinsPerOrderCell = 25;
+  static const coinsPerClearedCell = 15;
+  static const coinsPerOrderCell = 40;
+  static const hintCost = 20;
+  static const startingCoins = 20;
 
-  int coins = 0;
+  int coins = startingCoins;
   final Map<Ingredient, int> ingredients = {};
 
   void addCoins(int amount) {

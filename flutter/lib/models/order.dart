@@ -51,9 +51,11 @@ class CustomerOrder {
   /// Tier from `data/orders.json`: early tiers need 3–5 cells of
   /// one ingredient; later tiers need more.
   static CustomerOrder random(math.Random rng, {int tier = 1}) {
+    // Easy start (docs/TUTORIAL.md): tier 1 = first orders,
+    // 1-2 cells, 75 coins — served in the first minute.
     final (min, max) = switch (tier) {
-      1 => (3, 4),
-      2 => (4, 6),
+      1 => (1, 2),
+      2 => (3, 4),
       3 => (5, 7),
       _ => (6, 10),
     };
@@ -62,7 +64,7 @@ class CustomerOrder {
     final rewardIngredient =
         Ingredient.values[rng.nextInt(Ingredient.values.length)];
     final rewardCoins = switch (tier) {
-      1 => 50,
+      1 => 75,
       2 => 75,
       3 => 120,
       _ => 180,

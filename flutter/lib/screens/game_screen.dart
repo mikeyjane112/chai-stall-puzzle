@@ -6,6 +6,7 @@ import '../game/game_controller.dart';
 import '../models/piece.dart';
 import '../utils/responsive.dart';
 import 'home_screen.dart';
+import 'tutorial_screen.dart';
 
 /// The play screen: HUD (Flutter, const where possible) on top,
 /// Flame [GameWidget] for the board in the middle, tray at the
@@ -61,6 +62,17 @@ class _GameScreenState extends State<GameScreen> {
         ),
         actions: [
           IconButton(
+            icon: const Icon(Icons.help_outline, color: Colors.white),
+            tooltip: 'How to play',
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => TutorialScreen(
+                  controller: widget.controller,
+                ),
+              ),
+            ),
+          ),
+          IconButton(
             icon: const Icon(Icons.refresh, color: Colors.white),
             tooltip: 'New game',
             onPressed: () => widget.controller.newGame(),
@@ -74,6 +86,9 @@ class _GameScreenState extends State<GameScreen> {
             return Column(
               children: [
                 _Hud(controller: widget.controller),
+                const SizedBox(height: 8),
+                _CoachHint(controller: widget.controller),
+                _TutorialCard(controller: widget.controller),
                 const SizedBox(height: 8),
                 DragTarget<int>(
                   onAcceptWithDetails: (details) => _onDrop(
@@ -291,11 +306,13 @@ class _BottomBar extends StatelessWidget {
             onPressed: () {
               if (!controller.useHint()) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Need 20 coins for a hint')),
+                  const SnackBar(
+                      content: Text(
+                          'Need 20 coins for a hint — your first one was free!')),
                 );
               }
             },
-            child: const Text('💡 Hint (20)'),
+            child: Text(controller.hintLabel),
           ),
           ElevatedButton(
             onPressed: () => Navigator.of(context).push(
@@ -305,6 +322,105 @@ class _BottomBar extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// One-line coach hint for the first few moves. Empty afterwards,
+/// so it takes no space once the player has the idea.
+class _CoachHint extends StatelessWidget {
+  const _CoachHint({required this.controller});
+  final GameController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        final hint = controller.coachHint;
+        if (hint.isEmpty) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Text(
+            hint,
+            style: const TextStyle(color: Colors.amber, fontSize: 14),
+            textAlign: TextAlign.center,
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// The in-game tutorial card: one step at a time, icon + title +
+/// one short sentence, with Next and Skip. It listens to both
+/// the controller and the tutorial state, so it moves when the
+/// player actually does the step — not on a timer.
+class _TutorialCard extends StatelessWidget {
+  const _TutorialCard({required this.controller});
+  final GameController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: Listenable.merge([controller, controller.tutorial]),
+      builder: (context, _) {
+        final tutorial = controller.tutorial;
+        if (!tutorial.active || tutorial.isFinished) {
+          return const SizedBox.shrink();
+        }
+        final step = tutorial.currentStep;
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFF8F00),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${step.icon}  ${step.title}',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  step.body,
+                  style: const TextStyle(color: Colors.white),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      onPressed: () => controller.skipTutorial(),
+                      child: const Text(
+                        'Skip',
+                        style: TextStyle(color: Colors.white70),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    ElevatedButton(
+                      onPressed: () => tutorial.nextStep(),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: const Color(0xFF2B1A12),
+                      ),
+                      child: const Text('Got it →'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

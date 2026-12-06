@@ -31,17 +31,38 @@ func _init(
 	reward_ingredient = p_reward_ingredient
 
 
-static func new_random(rng: RandomNumberGenerator = null) -> CustomerOrder:
+static func new_random(rng: RandomNumberGenerator = null, tier: int = 1) -> CustomerOrder:
 	var r: RandomNumberGenerator = rng if rng != null else RandomNumberGenerator.new()
 	if rng == null:
 		r.randomize()
 	var customer: String = CUSTOMERS[r.randi_range(0, CUSTOMERS.size() - 1)]
 	var ingredient: int = r.randi_range(0, TilePiece.INGREDIENTS.size() - 1)
-	# Early game: 3-5 cells. Later difficulty raises `needed`
-	# in main.gd as the player levels up — not here.
-	var needed: int = r.randi_range(3, 5)
+	# Easy start (see scripts/difficulty.gd + docs/TUTORIAL.md):
+	# tier 1 = first orders, 1-2 cells, 75 coins — a new player
+	# serves a customer in the first minute. Tiers rise with
+	# orders served (main.gd): 2 = 3-4 cells, 3 = 5-7, 4 = 6-10.
+	var needed: int = 2
+	var reward_coins: int = 75
+	match clampi(tier, 1, 4):
+		1:
+			needed = r.randi_range(1, 2)
+			reward_coins = 75
+		2:
+			needed = r.randi_range(3, 4)
+			reward_coins = 75
+		3:
+			needed = r.randi_range(5, 7)
+			reward_coins = 120
+		_:
+			needed = r.randi_range(6, 10)
+			reward_coins = 180
 	var reward_ingredient: int = r.randi_range(0, TilePiece.INGREDIENTS.size() - 1)
-	return CustomerOrder.new(customer, ingredient, needed, 50, reward_ingredient)
+	return CustomerOrder.new(customer, ingredient, needed, reward_coins, reward_ingredient)
+
+
+## First-order helper: same as tier 1, explicit for the tutorial.
+static func new_easy(rng: RandomNumberGenerator) -> CustomerOrder:
+	return CustomerOrder.new_random(rng, 1)
 
 
 ## Feeds cleared ingredient ids into the order.

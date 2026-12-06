@@ -54,14 +54,38 @@ differentiate on theme + meta only. Readability beats cleverness.
 - **No real-money gaming.** The Promotion and Regulation of Online
   Gaming Act, 2025 banned RMG in India. This game takes no stake.
 
-## Difficulty
+## Difficulty — easy start (updated 6 Dec 2026, user feedback: "too difficult")
 
-- Start: 8×8 board, 1-ingredient orders of 3–4 cells, generous pieces.
-- Ramp: orders need 6–10 cells, then two ingredients; pieces get
-  awkward shapes. The board filling up is the lose condition — the
-  player must clear faster than pieces arrive.
-- First unlock costs 1–2 runs, not 40. Play starts in <3 seconds,
-  no tutorial walls. A 3-second-readable mechanic is the whole bet.
+The game was too hard for new players, so the first 2–3 minutes
+are now deliberately winnable. Full numbers in
+[docs/TUTORIAL.md](TUTORIAL.md); the rules in code are
+`scripts/difficulty.gd` (Godot) and `flutter/lib/models/difficulty.dart`.
+
+- **First 8 placements (easy window):** only 1×1, domino and 2×2
+  pieces — **no L-shapes**. Singles are 50% of the tray, so there
+  is always a piece that fits anywhere.
+- **First 2 orders:** 1–2 cells of one ingredient, **75 coins**
+  reward. A new player serves a customer in the first minute.
+- **Coins are generous:** 15 per cleared cell, 40 per order cell
+  (was 10 / 25), start with 20 coins. First Hint is **free**,
+  then 20 coins.
+- **Ramp after the easy window:** L-shapes appear, orders grow
+  to tier 2 (3–4 cells), then tier 3 (5–7) and tier 4 (6–10,
+  two ingredients) as more orders are served. The board filling
+  up is the lose condition — the player must clear faster than
+  pieces arrive, but only once they have learned how.
+- First unlock costs 1–2 runs, not 40. Play starts in <3 seconds.
+  The tutorial runs *over* the real game, not as a wall before it.
+
+## Tutorial — 4 steps, over the real game
+
+See [docs/TUTORIAL.md](TUTORIAL.md). In short: 1) drag a piece,
+2) fill a row to clear it, 3) serve the customer, 4) earn coins
+and upgrade. Each step is one icon + one short sentence, the
+screen highlights the part it points at, there is a Skip button,
+and "How to play" on the home screen replays it. Coach hints
+("Try the single tile first — it fits anywhere") cover the
+first few moves.
 
 ## Retention gate — do not skip this
 

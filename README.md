@@ -19,6 +19,17 @@ ingredients, and upgrade your stall.
 - Retention to aim for before spending on ads: **D1 ≥ 30%, D7 ≥ 10%**.
   Below D1 25%, fix the first 90 seconds or kill the prototype.
 
+## Easy start + tutorial (updated 6 Dec 2026)
+
+New players found the game too difficult, so the first 2–3
+minutes are now easy on purpose: only easy pieces (no L-shapes)
+for the first 8 placements, first orders need just 1–2 cells,
+generous coins (15/cleared cell, 40/order cell, start with 20),
+and the first Hint is free. A 4-step tutorial runs over the
+real game — drag a piece, fill a row, serve the customer, earn
+coins — with a Skip button and a "How to play" replay on the
+home screen. Full details in [docs/TUTORIAL.md](docs/TUTORIAL.md).
+
 ## Core loop (60–90 second sessions)
 
 1. Three tile pieces are offered at the bottom of the screen.

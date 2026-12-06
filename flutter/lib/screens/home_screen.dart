@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../game/game_controller.dart';
 import '../models/recipes.dart';
 import 'game_screen.dart';
+import 'tutorial_screen.dart';
 
 /// Home / stall screen: play, daily puzzle, stall level, and the
 /// 12 recipes (v1 scope lock). All const widgets where possible;
@@ -44,6 +45,15 @@ class HomeScreen extends StatelessWidget {
                       MaterialPageRoute(
                         builder: (_) =>
                             GameScreen(controller: GameController()),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  _BigButton(
+                    label: '❓  How to play',
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const TutorialScreen(),
                       ),
                     ),
                   ),

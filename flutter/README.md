@@ -97,6 +97,27 @@ Codemagic: connect this repo, pick the Flutter workflow, point it
 at `chai-stall-puzzle/flutter/` — it builds the APK/AAB, no local
 Android SDK needed.
 
+## Easy start + tutorial (updated 6 Dec 2026)
+
+New players found the game too difficult, so the first 2–3
+minutes are deliberately winnable — same numbers as the Godot
+project (`../docs/TUTORIAL.md`, `../scripts/difficulty.gd`):
+
+- **First 8 placements:** only 1×1, domino and 2×2 pieces —
+  **no L-shapes**. Singles are 50% of the tray.
+- **First 2 orders:** 1–2 cells, **75 coins**.
+- **Generous coins:** 15 / cleared cell, 40 / order cell,
+  start with 20 coins. **First Hint is FREE**, then 20.
+- **Ramp after:** L-shapes appear, orders grow to tier 2
+  (3–4 cells), then tier 3/4 as more orders are served.
+- **Tutorial:** 4 steps over the real game
+  (`lib/models/tutorial.dart`, `lib/screens/tutorial_screen.dart`) —
+  1) drag a piece, 2) fill a row to clear it, 3) serve the
+  customer, 4) earn coins and upgrade. One icon + one short
+  sentence per step, Skip button always visible, "How to play"
+  on the home screen replays it. Coach hints cover the first
+  few moves. Tests in `test/tutorial_test.dart`.
+
 ## Status
 
 Written, not compiled here — Flutter is not installed on the
