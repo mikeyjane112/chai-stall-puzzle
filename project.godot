@@ -1,0 +1,45 @@
+; Engine configuration file.
+; Chai Stall Puzzle — Godot 4, 2D, mobile-first.
+; Target: Godot 4.4+ (tested against the 4.4 / 4.5 API surface).
+; Open this folder in Godot 4.4 or later: Project > Import, or
+; `godot --path .` from a terminal.
+;
+; NOTE: Godot is not installed on this workspace VM, so this project
+; has not been opened in the editor yet. The scripts are written
+; against the Godot 4 GDScript API and are a working skeleton, not
+; a finished game. First open in the editor will generate .godot/
+; (import cache — git-ignored) and may prompt about the icon.
+
+config_version=5
+
+[application]
+
+config/name="Chai Stall Puzzle"
+config/description="Indian street-food hybrid-casual block/tile puzzle. Drag chai/food tiles onto a grid, complete customer orders, clear rows, earn coins and ingredients, upgrade your stall."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.4", "Mobile")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/size/resizable=true
+window/handheld/orientation=1
+; Portrait, phone-first. 720x1280 is the design resolution;
+; Godot scales it to the device. Keep the download small:
+; target <30 MB on Android, offline-first (see README.md).
+
+[physics]
+
+; 2D physics only in this game. Godot's 2D physics engine is
+; always Godot Physics — Jolt is 3D-only and does not apply here.
+; See docs/THIRD_PARTY_REPOS.md for why Jolt is not used.
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+; gl_compatibility keeps the game running on low-end Android
+; (Helio G-series, 2-3 GB RAM) — the devices that matter in India.

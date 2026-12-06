@@ -1,0 +1,65 @@
+class_name CustomerOrder
+extends RefCounted
+## One customer order: "I need N cells of this ingredient."
+##
+## Cleared cells feed the order through add_progress().
+## An order is the differentiator vs a plain block puzzle —
+## see docs/GAME_DESIGN.md. If playtesting shows the twist
+## hurts the 3-second readability, orders can be dropped and
+## the game still works as row/column clearing.
+
+const CUSTOMERS: Array[String] = [
+	"Ravi", "Meera", "Arjun", "Priya", "Kiran", "Anaya", "Vikram", "Lakshmi",
+]
+
+var customer_name: String = "Ravi"
+var ingredient: int = 0
+var needed: int = 4
+var progress: int = 0
+var reward_coins: int = 50
+var reward_ingredient: int = 0
+
+
+func _init(
+	p_customer: String, p_ingredient: int, p_needed: int,
+	p_reward_coins: int, p_reward_ingredient: int
+) -> void:
+	customer_name = p_customer
+	ingredient = p_ingredient
+	needed = maxi(1, p_needed)
+	reward_coins = p_reward_coins
+	reward_ingredient = p_reward_ingredient
+
+
+static func new_random(rng: RandomNumberGenerator = null) -> CustomerOrder:
+	var r: RandomNumberGenerator = rng if rng != null else RandomNumberGenerator.new()
+	if rng == null:
+		r.randomize()
+	var customer: String = CUSTOMERS[r.randi_range(0, CUSTOMERS.size() - 1)]
+	var ingredient: int = r.randi_range(0, TilePiece.INGREDIENTS.size() - 1)
+	# Early game: 3-5 cells. Later difficulty raises `needed`
+	# in main.gd as the player levels up — not here.
+	var needed: int = r.randi_range(3, 5)
+	var reward_ingredient: int = r.randi_range(0, TilePiece.INGREDIENTS.size() - 1)
+	return CustomerOrder.new(customer, ingredient, needed, 50, reward_ingredient)
+
+
+## Feeds cleared ingredient ids into the order.
+## Returns how many of them counted towards this order.
+func add_progress(cleared_ingredients: Array[int]) -> int:
+	var counted := 0
+	for id in cleared_ingredients:
+		if id == ingredient and progress < needed:
+			progress += 1
+			counted += 1
+	return counted
+
+
+func is_complete() -> bool:
+	return progress >= needed
+
+
+func describe() -> String:
+	return "%s wants %d x %s (%d/%d)" % [
+		customer_name, needed, TilePiece.INGREDIENTS[ingredient], progress, needed,
+	]

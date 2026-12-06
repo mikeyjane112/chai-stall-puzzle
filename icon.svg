@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Placeholder icon: a chai kulhad (clay cup) on a stall counter.
+       Replace with real art before shipping. -->
+  <rect width="128" height="128" rx="24" fill="#f59e0b"/>
+  <rect x="14" y="88" width="100" height="14" rx="7" fill="#78350f"/>
+  <path d="M38 44 h52 l-6 44 a8 8 0 0 1 -8 7 h-24 a8 8 0 0 1 -8 -7 z" fill="#fff7ed"/>
+  <path d="M90 52 h10 a10 10 0 0 1 0 20 h-12" fill="none" stroke="#fff7ed" stroke-width="7"/>
+  <path d="M46 38 q4 -8 0 -14 M60 38 q4 -8 0 -14 M74 38 q4 -8 0 -14" fill="none" stroke="#fff7ed" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="52" cy="66" r="6" fill="#b45309"/>
+  <circle cx="70" cy="66" r="6" fill="#b45309"/>
+</svg>
