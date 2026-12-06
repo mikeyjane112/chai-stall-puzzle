@@ -42,13 +42,13 @@ including the order system, economy, difficulty and the retention gate.
 - **Orientation:** portrait 720×1280 design resolution.
 - **Backend:** none in v1. Local save + Play Games cloud save later.
   Leaderboards / events later, only if retention passes the gate.
-- **Why not Flutter+Flame?** Flutter is also a good fit (UI/menus are
-  its strength) and was the alternative in the research. Godot was
-  chosen here because the second game (Auto Rickshaw Rush, 3D runner)
-  lives in Godot too, so both games share one engine, one toolchain
-  and the 5 repos below. If you prefer Flutter, the design in
-  `docs/GAME_DESIGN.md` ports directly — the grid, orders and economy
-  are engine-independent.
+- **Flutter version:** there is now a complete Flutter + Flame port
+  in [`flutter/`](flutter/README.md) — same rules, same design,
+  responsive + performance-tuned (see `flutter/README.md` for the
+  choices). Pratik chose Flutter for both games on 6 Dec 2026
+  (one stack, native performance, Codemagic builds the APK/AAB).
+  The Godot project below still works — pick one stack per Play
+  app, do not ship both under the same package name.
 
 ## Project layout
 
