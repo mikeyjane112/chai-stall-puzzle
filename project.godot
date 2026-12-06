@@ -26,9 +26,22 @@ window/size/viewport_width=720
 window/size/viewport_height=1280
 window/size/resizable=true
 window/handheld/orientation=1
+window/size/stretch/mode="canvas_items"
+window/size/stretch/aspect="expand"
+window/energy_saving/keep_screen_on=true
 ; Portrait, phone-first. 720x1280 is the design resolution;
 ; Godot scales it to the device. Keep the download small:
 ; target <30 MB on Android, offline-first (see README.md).
+; stretch=canvas_items + aspect=expand: the 8x8 grid fills
+; tall, short and notched phones instead of letterboxing.
+; keep_screen_on: the screen must not sleep mid-puzzle.
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=true
+; Lets you test touch drag on desktop with the mouse, and
+; makes touch input behave on phones. No cost on device.
 
 [physics]
 
@@ -41,5 +54,15 @@ common/physics_ticks_per_second=60
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+textures/default_texture_filter=1
+anti_aliasing/quality/msaa_2d=0
 ; gl_compatibility keeps the game running on low-end Android
 ; (Helio G-series, 2-3 GB RAM) — the devices that matter in India.
+; import_etc2_astc=true is REQUIRED for Android export — Godot
+; refuses to export to Android without it, and ETC2/ASTC keeps
+; textures small in GPU memory on Mali / Adreno low-end GPUs.
+; msaa_2d=0: no multi-sample anti-aliasing on a flat 2D puzzle.
+; It costs GPU time on Helio phones and buys almost nothing
+; visually on crisp tile art. Linear texture filter (1) keeps
+; scaled tiles smooth without the cost of anisotropic filtering.
